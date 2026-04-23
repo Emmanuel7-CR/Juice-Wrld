@@ -18,7 +18,7 @@ function Section({ title, subtitle, centered = false, className = '', children }
       className={`section ${centered ? 'section--centered' : ''} ${className}`}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.05 }}
       variants={sectionVariants}
     >
       {(title || subtitle) && (
