@@ -1,0 +1,46 @@
+# ── Build settings ────────────────────────────────────────────
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# ── SPA redirect ───────────────────────────────────────────────
+# Without this, refreshing any page other than / returns a 404
+# because Netlify looks for a real file at that path.
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# ── Cache headers ──────────────────────────────────────────────
+
+# Hashed JS/CSS chunks — safe to cache for 1 year (immutable)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Album images — cache for 30 days
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# HTML — never cache (always fetch latest)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Root index.html
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ── Security headers (applied to all routes) ───────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
