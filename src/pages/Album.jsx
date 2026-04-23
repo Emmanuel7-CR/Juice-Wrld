@@ -1,10 +1,42 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import Section from '../components/Section';
 import AlbumCard from '../components/AlbumCard';
 import Player from '../components/Player';
 import { albums } from '../data/albumsData';
-import useItunesPreview from '../hooks/useItunesPreview';
+
+/* ── iTunes preview hook (inlined) ─────────────────────── */
+function useItunesPreview() {
+  const [loading, setLoading] = useState(false);
+  const [error,   setError]   = useState(null);
+
+  const fetchPreview = useCallback(async (searchTerm) => {
+    if (!searchTerm) return null;
+    setLoading(true);
+    setError(null);
+    try {
+      const encoded = encodeURIComponent(searchTerm);
+      const url     = `https://itunes.apple.com/search?term=${encoded}&entity=song&limit=5&country=us`;
+      const res     = await fetch(url);
+      if (!res.ok) throw new Error(`iTunes API error: ${res.status}`);
+      const data    = await res.json();
+      const results = data?.results ?? [];
+      if (results.length === 0) { setError('No preview found'); return null; }
+      const match =
+        results.find((r) => r.artistName?.toLowerCase().includes('juice wrld') && r.previewUrl)
+        ?? results.find((r) => r.previewUrl);
+      if (!match?.previewUrl) { setError('No previewable track found'); return null; }
+      return match.previewUrl;
+    } catch (err) {
+      setError(err.message);
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  return { fetchPreview, loading, error };
+}
 
 /* ── Animation variants ─────────────────────────────────── */
 const pageHeader = {
@@ -19,19 +51,14 @@ function Album() {
   const { fetchPreview, loading: previewLoading } = useItunesPreview();
 
   async function handleAlbumClick(album) {
-    /* Clicking the same album again → close everything */
     if (activeAlbum?.id === album.id) {
       setActiveAlbum(null);
       setCurrentTrack(null);
       return;
     }
-
     setActiveAlbum(album);
-    setCurrentTrack(null); // clear while loading
-
-    /* Fetch 30-second iTunes preview */
+    setCurrentTrack(null);
     const previewUrl = await fetchPreview(album.itunesSearchTerm);
-
     setCurrentTrack({
       title:  album.featuredTrack,
       artist: 'Juice WRLD',
@@ -48,7 +75,6 @@ function Album() {
   return (
     <main className="page album-page">
 
-      {/* ── Page header ──────────────────────────────────── */}
       <motion.div
         className="page-header"
         initial="hidden"
@@ -62,7 +88,6 @@ function Album() {
         </p>
       </motion.div>
 
-      {/* ── Albums grid ──────────────────────────────────── */}
       <Section className="album-section">
         <div className="albums-grid">
           {albums.map((album, i) => (
@@ -87,7 +112,6 @@ function Album() {
         </div>
       </Section>
 
-      {/* ── Album detail panel ───────────────────────────── */}
       {activeAlbum && (
         <Section className="album-detail-section">
           <motion.div
@@ -118,13 +142,11 @@ function Album() {
               <span className="album-detail__year">{activeAlbum.year}</span>
               <p className="album-detail__desc">{activeAlbum.description}</p>
 
-              {/* Preview loading state */}
               {previewLoading && (
                 <p className="album-detail__preview-status">
                   Loading preview for "{activeAlbum.featuredTrack}"…
                 </p>
               )}
-
               {currentTrack && !previewLoading && (
                 <p className="album-detail__preview-status">
                   ▶ Now previewing — {currentTrack.title}
@@ -150,11 +172,7 @@ function Album() {
         </Section>
       )}
 
-      {/* ── Player ───────────────────────────────────────── */}
-      <Player
-        track={currentTrack}
-        onClose={handleClose}
-      />
+      <Player track={currentTrack} onClose={handleClose} />
 
     </main>
   );
