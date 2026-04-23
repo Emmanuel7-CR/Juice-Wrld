@@ -572,7 +572,7 @@
 ═══════════════════════════════════════════════════════════ */
 
 .home {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Hero */
@@ -582,7 +582,7 @@
   display: flex;
   align-items: center;
   padding: 0 2rem;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .hero__glow {
@@ -1023,6 +1023,17 @@
   line-height: 1.65;
   color: var(--text-muted);
   max-width: 560px;
+}
+
+.album-detail__preview-status {
+  margin-top: 0.85rem;
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+  letter-spacing: 0.03em;
+}
+
+.album-detail__preview-note {
+  color: var(--color-text-muted);
 }
 
 .album-detail__tracks { margin-top: 1.5rem; }
