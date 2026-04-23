@@ -1,0 +1,146 @@
+/* ═══════════════════════════════════════════════════════════════════
+   JUICE WRLD — DESIGN TOKENS
+   Single source of truth for every visual value in the system.
+   Import this before any other stylesheet.
+═══════════════════════════════════════════════════════════════════ */
+
+:root {
+
+  /* ── Colour palette ──────────────────────────────────────────── */
+  --color-void:       #050507;   /* deepest background              */
+  --color-base:       #0a0a0d;   /* page background                 */
+  --color-surface:    #111116;   /* card / panel surface            */
+  --color-elevated:   #19191f;   /* raised element                  */
+  --color-overlay:    #222229;   /* tooltip / popover               */
+
+  /* Purple accent family */
+  --color-accent:         #a259ff;
+  --color-accent-light:   #c48aff;
+  --color-accent-dark:    #7a35d4;
+  --color-accent-dim:     rgba(162, 89, 255, 0.14);
+  --color-accent-glow:    rgba(162, 89, 255, 0.32);
+  --color-accent-border:  rgba(162, 89, 255, 0.28);
+
+  /* Secondary accents — per-album / per-section use */
+  --color-red:     #e05c5c;
+  --color-gold:    #d4a017;
+  --color-blue:    #5b8fff;
+  --color-teal:    #4ecdc4;
+  --color-pink:    #ff6b9d;
+
+  /* Text scale */
+  --color-text-primary:  #f2f2f5;
+  --color-text-secondary:#a0a0b0;
+  --color-text-muted:    #62626e;
+  --color-text-subtle:   #3a3a45;
+  --color-text-inverse:  #0a0a0d;
+
+  /* Borders */
+  --color-border:        rgba(255, 255, 255, 0.07);
+  --color-border-medium: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.20);
+
+  /* ── Semantic aliases ─────────────────────────────────────────── */
+  /* Keeping these short aliases for component convenience          */
+  --bg:            var(--color-base);
+  --bg-surface:    var(--color-surface);
+  --bg-elevated:   var(--color-elevated);
+  --border:        var(--color-border);
+  --accent:        var(--color-accent);
+  --accent-dim:    var(--color-accent-dim);
+  --accent-glow:   var(--color-accent-glow);
+  --text-primary:  var(--color-text-primary);
+  --text-muted:    var(--color-text-muted);
+  --text-subtle:   var(--color-text-subtle);
+
+  /* ── Typography ──────────────────────────────────────────────── */
+  --font-display: 'Bebas Neue', 'Impact', sans-serif;
+  --font-body:    'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Type scale (fluid where needed) */
+  --text-xs:   0.68rem;   /* 10.9px — labels, kickers              */
+  --text-sm:   0.8rem;    /* 12.8px — captions, meta               */
+  --text-base: 0.9rem;    /* 14.4px — body copy                    */
+  --text-md:   1rem;      /* 16px   — default body                 */
+  --text-lg:   1.125rem;  /* 18px   — lead / intro text            */
+  --text-xl:   1.375rem;  /* 22px   — subheadings                  */
+  --text-2xl:  1.75rem;   /* 28px   — section headings             */
+  --text-3xl:  2.25rem;   /* 36px   — page headings (sm)           */
+  --text-4xl:  3rem;      /* 48px   — display (sm)                 */
+  --text-5xl:  4.5rem;    /* 72px   — display (md)                 */
+  --text-hero: clamp(5rem, 16vw, 13rem); /* hero title             */
+
+  --leading-tight:  0.9;
+  --leading-snug:   1.2;
+  --leading-normal: 1.5;
+  --leading-loose:  1.75;
+
+  --tracking-tight:   -0.01em;
+  --tracking-normal:   0;
+  --tracking-wide:     0.06em;
+  --tracking-wider:    0.12em;
+  --tracking-widest:   0.22em;
+
+  --font-weight-normal:  400;
+  --font-weight-medium:  500;
+  --font-weight-semibold:600;
+
+  /* ── Spacing scale ───────────────────────────────────────────── */
+  --space-1:   0.25rem;   /*  4px */
+  --space-2:   0.5rem;    /*  8px */
+  --space-3:   0.75rem;   /* 12px */
+  --space-4:   1rem;      /* 16px */
+  --space-5:   1.25rem;   /* 20px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-8:   2rem;      /* 32px */
+  --space-10:  2.5rem;    /* 40px */
+  --space-12:  3rem;      /* 48px */
+  --space-16:  4rem;      /* 64px */
+  --space-20:  5rem;      /* 80px */
+  --space-24:  6rem;      /* 96px */
+  --space-32:  8rem;      /* 128px*/
+
+  /* Page gutters */
+  --gutter:     2rem;
+  --gutter-sm:  1.25rem;
+  --max-width:  1200px;
+
+  /* ── Borders & Radius ────────────────────────────────────────── */
+  --radius-sm:   6px;
+  --radius:      10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ─────────────────────────────────────────────────── */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.6);
+  --shadow-xl:   0 16px 56px rgba(0,0,0,0.7);
+  --shadow-glow: 0 0 24px var(--color-accent-glow);
+  --shadow-glow-sm: 0 0 10px var(--color-accent-glow);
+
+  /* ── Motion ──────────────────────────────────────────────────── */
+  /* Duration tokens — match these in variants.js                  */
+  --duration-fast:   150ms;
+  --duration-base:   250ms;
+  --duration-slow:   400ms;
+  --duration-slower: 550ms;
+
+  /* Easing functions */
+  --ease-out:       cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:    cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-spring:    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* ── Z-index scale ───────────────────────────────────────────── */
+  --z-below:   -1;
+  --z-base:     0;
+  --z-raised:   10;
+  --z-dropdown: 200;
+  --z-sticky:   300;
+  --z-navbar:   400;
+  --z-modal:    500;
+  --z-toast:    600;
+}
