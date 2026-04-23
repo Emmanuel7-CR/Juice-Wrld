@@ -4,7 +4,7 @@ import Section from '../components/Section';
 import AlbumCard from '../components/AlbumCard';
 import Player from '../components/Player';
 import { albums } from '../data/albumsData';
-import useItunesPreview from '../hooks/useItunesPreview';
+import useItunesPreview from '../hooks/UseItunesPreview';
 
 /* ── Animation variants ─────────────────────────────────── */
 const pageHeader = {
